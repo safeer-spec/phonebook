@@ -1,0 +1,333 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap');
+
+:root {
+  --paper: #FBF6EC;
+  --paper-line: #E7DCC4;
+  --ink: #2B2620;
+  --ink-soft: #6B6255;
+  --maroon: #7C2F3C;
+  --maroon-dark: #5C2130;
+  --gold: #B8912F;
+  --ring: #C9BFA6;
+
+  --font-display: 'Fraunces', 'Georgia', serif;
+  --font-body: 'IBM Plex Sans', system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--ring);
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(0, 0, 0, 0.07) 1px, transparent 0);
+  background-size: 14px 14px;
+  font-family: var(--font-body);
+  color: var(--ink);
+  display: flex;
+  justify-content: center;
+  padding: 48px 20px;
+}
+
+
+body::before {
+
+  content: none;
+}
+
+h1 {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-weight: 600;
+  font-size: clamp(2rem, 4vw, 2.6rem);
+  letter-spacing: -0.01em;
+  color: var(--maroon-dark);
+  margin: 0 0 4px;
+}
+
+h1::after {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 3px;
+  margin-top: 10px;
+  background: var(--gold);
+  border-radius: 2px;
+}
+
+
+form,
+#search,
+#message,
+#contact-list,
+h1 {
+  max-width: 480px;
+}
+
+
+html {
+  --page-width: 480px;
+}
+
+body {
+  position: relative;
+}
+
+body > * {
+  width: 100%;
+  max-width: var(--page-width);
+}
+
+body > h1 {
+  background: var(--paper);
+  padding: 32px 32px 20px;
+  border-radius: 14px 14px 0 0;
+  position: relative;
+  box-shadow: 0 1px 0 var(--paper-line);
+  border-left: 6px dashed var(--ring);
+}
+
+body > #contact-form {
+  background: var(--paper);
+  padding: 20px 32px;
+  border-left: 6px dashed var(--ring);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+body > #search {
+  background: var(--paper);
+  border-left: 6px dashed var(--ring);
+  border-top: 1px dashed var(--paper-line);
+  padding: 18px 32px;
+  margin: 0;
+}
+
+body > #message {
+  background: var(--paper);
+  border-left: 6px dashed var(--ring);
+  margin: 0;
+  padding: 0 32px;
+}
+
+body > #message:empty {
+  padding: 0 32px;
+  height: 0;
+  overflow: hidden;
+}
+
+body > #contact-list {
+  background: var(--paper);
+  border-left: 6px dashed var(--ring);
+  border-radius: 0 0 14px 14px;
+  margin: 0;
+  padding: 12px 32px 32px;
+  box-shadow: 0 12px 28px -12px rgba(43, 38, 32, 0.35);
+}
+
+
+#contact-form input[type="text"] {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--ink);
+  background: #fff;
+  border: 1.5px solid var(--paper-line);
+  border-radius: 8px;
+  padding: 11px 14px;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+#contact-form input#name {
+  flex: 1 1 160px;
+}
+
+#contact-form input#phone {
+  flex: 1 1 140px;
+}
+
+#contact-form input[type="text"]:focus-visible,
+#search:focus-visible {
+  border-color: var(--maroon);
+  box-shadow: 0 0 0 3px rgba(124, 47, 60, 0.15);
+}
+
+#contact-form input:invalid:not(:placeholder-shown) {
+  border-color: #B4523F;
+}
+
+#contact-form button[type="submit"] {
+  flex: 1 1 100%;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.01em;
+  color: #fff;
+  background: var(--maroon);
+  border: none;
+  border-radius: 8px;
+  padding: 12px 18px;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.05s ease;
+}
+
+#contact-form button[type="submit"]:hover {
+  background: var(--maroon-dark);
+}
+
+#contact-form button[type="submit"]:active {
+  transform: translateY(1px);
+}
+
+#contact-form button[type="submit"]:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+
+#search {
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  background: #fff;
+  border: 1.5px solid var(--paper-line);
+  border-radius: 8px;
+  padding: 11px 14px;
+  outline: none;
+}
+
+#search::placeholder,
+#contact-form input::placeholder {
+  color: var(--ink-soft);
+}
+
+
+#message {
+  font-size: 0.85rem;
+  color: var(--maroon);
+  font-weight: 500;
+  min-height: 0;
+}
+
+#message:not(:empty) {
+  padding-top: 14px;
+  padding-bottom: 2px;
+}
+
+
+
+#contact-list {
+  list-style: none;
+}
+
+#contact-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 4px;
+  border-bottom: 1px solid var(--paper-line);
+  font-size: 0.95rem;
+}
+
+#contact-list li:last-child {
+  border-bottom: none;
+}
+
+
+#contact-list li::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+#contact-list li span,
+#contact-list li strong {
+  color: var(--ink);
+}
+
+#contact-list li strong {
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+
+#contact-list li button {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  border: 1.5px solid var(--paper-line);
+  background: #fff;
+  color: var(--ink-soft);
+  border-radius: 6px;
+  padding: 6px 12px;
+  margin-left: auto;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+#contact-list li button + button {
+  margin-left: 8px;
+}
+
+#contact-list li button:hover {
+  border-color: var(--maroon);
+  color: var(--maroon);
+}
+
+#contact-list li button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 1px;
+}
+
+
+#contact-list li button[class*="delete"]:hover,
+#contact-list li button[data-action="delete"]:hover {
+  border-color: #B4523F;
+  color: #B4523F;
+  background: #FBEDEA;
+}
+
+#contact-list:empty::after {
+  content: "No contacts yet — add your first one above.";
+  display: block;
+  padding: 24px 4px;
+  color: var(--ink-soft);
+  font-style: italic;
+  text-align: center;
+}
+
+
+
+@media (max-width: 400px) {
+  body {
+    padding: 24px 10px;
+  }
+
+  body > h1,
+  body > #contact-form,
+  body > #search,
+  body > #message,
+  body > #contact-list {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  #contact-form button[type="submit"] {
+    width: 100%;
+  }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

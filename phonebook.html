@@ -1,0 +1,30 @@
+
+Index · HTML
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Simple Phonebook</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+ 
+  <h1>Phonebook</h1>
+ 
+  <form id="contact-form">
+    <input type="hidden" id="edit" />
+    <input type="text" id="name" placeholder="Enter your Name" required />
+    <input type="text" id="phone"  pattern="[0-9]{10}" placeholder="Phone number" required />
+    <button type="submit">Save Contact</button>
+  </form>
+ 
+  <input type="text" id="search" placeholder="To Search...." />
+ 
+  <p id="message"></p>
+ 
+  <ul id="contact-list"></ul>
+ 
+  <script src="script.js"></script>
+</body>
+</html>
+ 
